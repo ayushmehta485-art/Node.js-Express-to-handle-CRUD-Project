@@ -1,0 +1,38 @@
+<%- include('header.ejs') %>
+
+<div id="page-wrapper">
+  <div id="page-inner">
+    <h3 class="text-primary mb-4">All Products</h3>
+
+    <table class="table table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>Sr. No.</th>
+          <th>Title</th>
+          <th>img</th>
+          <th>Description</th>
+          <th>Price</th>
+          <th>Brand</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for(let k of data){ %>
+          <tr>
+            <td><%= data.indexOf(k) + 1 %></td>
+            <td><%= k.title %></td>
+            <td><img src="/productsImages/<%=k.productImage%>" style="height: 100px;" alt=""></td>
+            <td><%= k.description %></td>
+            <td><%= k.price %></td>
+            <td><%= k.brand %></td>
+            <td>
+<a href="/admin/updateproductform/<%= k._id %>" class="btn btn-primary btn-sm">Update</a>
+<a href="/admin/deleteProduct/<%= k._id %>" class="btn btn-danger btn-sm">Delete</a>
+      </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('footer.ejs') %>

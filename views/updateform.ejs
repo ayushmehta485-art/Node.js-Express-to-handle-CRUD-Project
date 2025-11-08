@@ -1,0 +1,39 @@
+<%- include('header.ejs') %>
+
+<div id="page-wrapper">
+  <div id="page-inner">
+    <div class="container mt-5">
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <div class="panel panel-default">
+            <div class="panel-heading text-center">
+              <h3>Update Admin</h3>
+            </div>
+            <div class="panel-body">
+              <form action="/admin/updateAdmin" method="POST">
+                <div class="form-group">
+                  <label for="name">Full Name</label>
+                  <input type="text" class="form-control" name="name" value="<%=admin.name%>" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email address</label>
+                  <input type="email" class="form-control" value="<%=admin.email%>" name="email" placeholder="Enter email" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="password">Password</label>
+                  <input type="password" class="form-control" value="<%=admin.password%>" name="password" placeholder="Enter password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mt-3">Update</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>  
+  </div>
+</div>
+
+<%- include('footer.ejs') %>

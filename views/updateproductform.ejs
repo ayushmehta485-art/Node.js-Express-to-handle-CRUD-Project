@@ -1,0 +1,42 @@
+<%- include('header.ejs') %>
+
+<div id="page-wrapper">
+  <div id="page-inner">
+    <h3 class="text-primary mb-4">Add New Product</h3>
+
+    <form action="/admin/updateproductform/" method="post" enctype="multipart/form-data">
+      <div class="mb-3 text-warning">
+        <label for="title" class="form-label">Product Title</label>
+        <input type="text" class="form-control" id="title" name="title" value="<%=product.title%>"  required>
+      </div>
+
+      <div class="mb-3 text-warning">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" id="description" name="description" rows="3" required>
+
+            <%=product.description%>
+            
+        </textarea>
+      </div>
+
+      <div class="mb-3 text-warning">
+        <label for="price" class="form-label">Price</label>
+        <input type="number" class="form-control" id="price" name="price" value="<%=product.price%>" required>
+      </div>
+
+      <div class="mb-3 text-warning">
+        <label for="brand" class="form-label">Brand</label>
+        <input type="text" class="form-control" id="brand" name="brand" value="<%=product.brand%>" required>
+      </div>
+
+      <div class=" text-warning">
+        <label for="files" class="form-label">Choose Files</label>
+        <input type="file" class="form-control" id="files" name="productImage">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Add Product</button>
+    </form>
+  </div>
+</div>
+
+<%- include('footer.ejs') %>
